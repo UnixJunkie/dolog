@@ -15,10 +15,7 @@ module Make () = struct
 
   and set_output_formatter fmt = sink_formatter := fmt
   and set_color enable = context.color_enabled <- enable
-
-  and set_allowed_level_and_above level =
-    context.allowed_level_and_above <- level
-
+  and set_level level = context.allowed_level_and_above <- level
   and set_application_name name = context.application_name <- Some name
 
   let log level fmt =

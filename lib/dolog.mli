@@ -28,7 +28,7 @@ module Make : () -> sig
   val set_prefix_string : string -> unit
   val set_output_formatter : Format.formatter -> unit
   val set_color : bool -> unit
-  val set_allowed_level_and_above : Level.t -> unit
+  val set_level : Level.t -> unit
   val set_application_name : string -> unit
 end
 

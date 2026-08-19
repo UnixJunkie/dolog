@@ -12,7 +12,7 @@ Here is a simple example of how to use the `dolog` library:
 module Log = Dolog.Make ()
 
 let () =
-  Log.set_allowed_level_and_above Debug;
+  Log.set_level Debug;
 
   Log.fatal "%s" "Look";
   Log.error "%s" "like";

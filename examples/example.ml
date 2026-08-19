@@ -1,7 +1,7 @@
 module Log = Dolog.Make ()
 
 let main () =
-  Log.set_allowed_level_and_above Debug;
+  Log.set_level Debug;
 
   let pp_prefix =
     let open Dolog.Prefix_builder in
