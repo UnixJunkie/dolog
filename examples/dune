@@ -1,0 +1,3 @@
+(executables
+ (names test example)
+ (libraries dolog))

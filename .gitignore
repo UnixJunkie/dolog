@@ -1,3 +1,6 @@
+# Artifacts
 _build/
-dolog.install
-src/.merlin
+*.install
+# Editors
+.merlin
+.vscode/

@@ -1,0 +1,3 @@
+(library
+ (public_name dolog)
+ (libraries unix))
