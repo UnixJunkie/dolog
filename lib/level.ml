@@ -1,31 +1,19 @@
-type t = int * kind
-and kind = ..
-
-type kind += Fatal | Error | Warn | Info | Debug
-
-let priority (priority, _) = priority
-let kind (_, kind) = kind
-
-let pp ppf (priority, kind) =
-  match kind with
-  | Fatal -> Format.fprintf ppf "Dolog.Level.Fatal(%d)" priority
-  | Error -> Format.fprintf ppf "Dolog.Level.Error(%d)" priority
-  | Warn -> Format.fprintf ppf "Dolog.Level.Warn(%d)" priority
-  | Info -> Format.fprintf ppf "Dolog.Level.Info(%d)" priority
-  | Debug -> Format.fprintf ppf "Dolog.Level.Debug(%d)" priority
-  | _ -> Format.fprintf ppf "Dolog.Level.Custom(%d)" priority
-
-let fatal = (100, Fatal)
-and error = (90, Error)
-and warn = (70, Warn)
-and info = (20, Info)
-and debug = (5, Debug)
+type t = Fatal | Error | Warn | Info | Debug
 
 let of_string string =
   match String.lowercase_ascii string with
-  | "fatal" -> fatal
-  | "error" -> error
-  | "warn" | "warning" -> warn
-  | "info" | "information" -> info
-  | "debug" | "trace" -> debug
+  | "fatal" -> Fatal
+  | "error" -> Error
+  | "warn" | "warning" -> Warn
+  | "info" | "information" -> Info
+  | "debug" | "trace" -> Debug
   | _ -> raise @@ Invalid_argument "illegal basic level string"
+
+let to_int = function
+  | Fatal -> 4
+  | Error -> 3
+  | Warn -> 2
+  | Info -> 1
+  | Debug -> 0
+
+let compare la lb = compare (to_int la) (to_int lb)

@@ -19,7 +19,9 @@ module Combinator : sig
 
   (** {3 Levels} *)
 
-  val level : case:[ `Upper | `Lower ] -> unit -> t
+  val level' : pp_level:(Format.formatter -> Level.t -> unit) -> t
+  val level : t
+  val level_lower : t
   val short_level : t
 
   (** {3 Application options} *)
@@ -42,13 +44,11 @@ end
 (** {2 Construction} *)
 
 val make : Combinator.t list -> printer
-val default : Context.t -> Format.formatter -> Level.t -> unit
+val default : printer
 
 (** {2 Utility printers} *)
 
-val pp_level_kind_to_short : Format.formatter -> Level.kind -> unit
-
-val pp_level_kind :
-  case:(string -> string) -> Format.formatter -> Level.kind -> unit
-
-val color_of_level_kind : Level.kind -> Color.t
+val pp_level_short : Format.formatter -> Level.t -> unit
+val pp_level : Format.formatter -> Level.t -> unit
+val pp_level_lower : Format.formatter -> Level.t -> unit
+val color_of_level_kind : Level.t -> Color.t

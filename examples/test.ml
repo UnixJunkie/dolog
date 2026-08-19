@@ -1,7 +1,7 @@
 module Log = Dolog.Make ()
 
 let () =
-  Log.context.allowed_level_and_above <- Dolog.Level.debug;
+  Log.context.allowed_level_and_above <- Dolog.Level.Debug;
 
   Log.fatal "%s" "Look";
   Log.error "%s" "like";

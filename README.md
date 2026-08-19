@@ -12,7 +12,7 @@ Here is a simple example of how to use the `dolog` library:
 module Log = Dolog.Make ()
 
 let () =
-  Log.set_allowed_level_and_above Dolog.Level.debug;
+  Log.set_allowed_level_and_above Debug;
 
   Log.fatal "%s" "Look";
   Log.error "%s" "like";
@@ -23,7 +23,7 @@ let () =
 ```
 2026-08-19 17:02:05.334 FATAL: Look
 2026-08-19 17:02:05.334 ERR: like
-2026-08-19 17:02:05.334 WARN: it is  3
+2026-08-19 17:02:05.334 WARN: it is
 2026-08-19 17:02:05.334 INFO: starting
 2026-08-19 17:02:05.335 DEBUG: to be useful ! (^-^) w/ colors
 ```
@@ -46,7 +46,7 @@ let pp_prefix =
         string " ";
         application_name;
         string "(";
-        level ~case:`Lower ();
+        level_lower;
         string "): ";
       ]
 in

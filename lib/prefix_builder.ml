@@ -1,6 +1,6 @@
 type printer = Context.t -> Format.formatter -> Level.t -> unit
 
-let pp_level_kind_to_short ppf level =
+let pp_level_short ppf level =
   Format.pp_print_char ppf
   @@
   match level with
@@ -9,10 +9,9 @@ let pp_level_kind_to_short ppf level =
   | Level.Warn -> 'W'
   | Level.Info -> 'I'
   | Level.Debug -> 'D'
-  | _ -> raise @@ Invalid_argument "illegal level kind"
 
-let pp_level_kind ~case ppf level =
-  Format.pp_print_string ppf @@ case
+and pp_level ppf level =
+  Format.pp_print_string ppf
   @@
   match level with
   | Level.Fatal -> "FATAL"
@@ -20,7 +19,16 @@ let pp_level_kind ~case ppf level =
   | Level.Warn -> "WARN"
   | Level.Info -> "INFO"
   | Level.Debug -> "DEBUG"
-  | _ -> raise @@ Invalid_argument "illegal level kind"
+
+and pp_level_lower ppf level =
+  Format.pp_print_string ppf
+  @@
+  match level with
+  | Level.Fatal -> "fatal"
+  | Level.Error -> "err"
+  | Level.Warn -> "warn"
+  | Level.Info -> "info"
+  | Level.Debug -> "debug"
 
 let color_of_level_kind = function
   | Level.Fatal -> Color.Magenta
@@ -28,33 +36,21 @@ let color_of_level_kind = function
   | Level.Warn -> Color.Yellow
   | Level.Info -> Color.Default
   | Level.Debug -> Color.Cyan
-  | _ -> raise @@ Invalid_argument ""
 
 module Combinator = struct
   type t = Context.t -> Format.formatter -> Level.t -> unit
 
-  let level ~case () ctx ppf level =
+  let[@inline] level' ~pp_level ctx ppf level =
     if ctx.Context.color_enabled then
       Format.fprintf ppf "%a%a%a" Color.pp
-        (color_of_level_kind @@ Level.kind level)
-        (pp_level_kind
-           ~case:
-             (match case with
-             | `Upper -> Fun.id
-             | `Lower -> String.lowercase_ascii))
-        Level.(kind level)
-        Color.pp_reset ()
-    else pp_level_kind_to_short ppf Level.(kind level)
+        (color_of_level_kind level)
+        pp_level level Color.pp_reset ()
+    else pp_level ppf level
 
-  let short_level ctx ppf level =
-    if ctx.Context.color_enabled then
-      Format.fprintf ppf "%a%a%a" Color.pp
-        (color_of_level_kind @@ Level.kind level)
-        pp_level_kind_to_short
-        Level.(kind level)
-        Color.pp_reset ()
-    else pp_level_kind_to_short ppf Level.(kind level)
+  let level ctx ppf level = level' ~pp_level ctx ppf level
+  and level_lower ctx ppf level = level' ~pp_level:pp_level_lower ctx ppf level
 
+  let short_level ctx ppf level = level' ~pp_level:pp_level_short ctx ppf level
   let string text _ ppf _ = Format.pp_print_string ppf text
 
   let color color cmbs ctx ppf level =
@@ -87,5 +83,4 @@ end
 let make cmbs ctx ppf (level : Level.t) =
   List.iter (fun f -> f ctx ppf level) cmbs
 
-let default =
-  make Combinator.[ timestamp; string " "; level ~case:`Upper (); string ": " ]
+let default = make Combinator.[ timestamp; string " "; level; string ": " ]

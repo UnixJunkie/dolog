@@ -27,9 +27,9 @@ module Make () = struct
       Format.fprintf !sink_formatter (fmt ^^ "\n%!"))
     else Format.ifprintf !sink_formatter (fmt ^^ "\n%!")
 
-  let fatal fmt = log Level.fatal fmt
-  let error fmt = log Level.error fmt
-  let warn fmt = log Level.warn fmt
-  let info fmt = log Level.info fmt
-  let debug fmt = log Level.debug fmt
+  let fatal fmt = log Level.Fatal fmt
+  let error fmt = log Level.Error fmt
+  let warn fmt = log Level.Warn fmt
+  let info fmt = log Level.Info fmt
+  let debug fmt = log Level.Debug fmt
 end

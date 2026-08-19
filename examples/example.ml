@@ -1,7 +1,7 @@
 module Log = Dolog.Make ()
 
 let main () =
-  Log.context.allowed_level_and_above <- Dolog.Level.debug;
+  Log.set_allowed_level_and_above Debug;
 
   let pp_prefix =
     let open Dolog.Prefix_builder in
@@ -12,7 +12,7 @@ let main () =
           string " ";
           application_name;
           string "(";
-          level ~case:`Lower ();
+          level;
           string "): ";
         ]
   in
